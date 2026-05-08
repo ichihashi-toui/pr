@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://<あなたのGitHubユーザー名>.github.io/<作成したリポジトリ名>/",
+  "homepage": "https://ichihashi-toui.github.io/pr/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -4,6 +4,9 @@ import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 
+// 環境に合わせて / か /pr/ かを自動で判別する設定
+const basePath = import.meta.env.BASE_URL;
+
 function MovingCar({ node, offset }) {
     const ref = useRef();
     useFrame((state) => {
@@ -23,22 +26,20 @@ function MovingCar({ node, offset }) {
 
 export function Scene({ category, setCategory }) {
     const { camera } = useThree();
-    const { nodes } = useGLTF('/models/hako.glb');
+
+    // 3Dモデルの読み込みパスに basePath を適用
+    const { nodes } = useGLTF(`${basePath}models/hako.glb`);
     const targetLookAt = useRef(new THREE.Vector3(0, 0, 0));
 
-    // --- ① 作品画像のテクスチャを読み込む ---
-    // ここを後でご自身の画像のパスに書き換えてください。
+    // 画像の読み込みパスにも basePath を適用
     const textures = useTexture({
-        skills: '/images/meishi.jpg',
-        career: '/images/meishi.jpg',
-        projects: '/images/meishi.jpg',
+        skills: `${basePath}images/meishi.jpg`,
+        career: `${basePath}images/meishi2.jpg`,
+        projects: `${basePath}images/meishi.jpg`,
     });
 
-    // テクスチャが上下反転しないように設定（Three.jsのあるあるです）
     Object.values(textures).forEach(texture => {
         texture.flipY = false;
-        // 画像が引き伸ばされないようにリピート設定などが必要になる場合があります
-        // texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
     });
 
     const cameraSettings = {
@@ -69,64 +70,54 @@ export function Scene({ category, setCategory }) {
 
     return (
         <group>
-            {/* Skills ビル */}
+            {/* 各 mesh に ?. をつけて、モデルの読み込みが遅れてもエラーにならないようにガード */}
             <mesh
-                geometry={nodes['sakuhin'].geometry}
-                position={nodes['sakuhin'].position}
-                rotation={nodes['sakuhin'].rotation}
-                scale={nodes['sakuhin'].scale}
+                geometry={nodes['sakuhin']?.geometry}
+                position={nodes['sakuhin']?.position}
+                rotation={nodes['sakuhin']?.rotation}
+                scale={nodes['sakuhin']?.scale}
                 onClick={(e) => { e.stopPropagation(); handleFocus('skills'); }}
             >
-                {/* --- ② 選択された時だけ画像を貼るロジック --- */}
                 <meshStandardMaterial
-                    // テクスチャ適用時は本来の色を出すため白、未適用時はBlenderの色
-                    color={category === 'skills' ? "#ffffff" : nodes['sakuhin'].material.color}
-                    // mapプロパティに読み込んだテクスチャを適用
+                    color={category === 'skills' ? "#ffffff" : (nodes['sakuhin']?.material?.color || "#ffffff")}
                     map={category === 'skills' ? textures.skills : null}
-                    // 画像が見づらくなるため発光（emissive）はオフ
-                    emissiveIntensity={0}
                 />
             </mesh>
 
-            {/* Career ビル (緑) */}
             <mesh
-                geometry={nodes['photo'].geometry}
-                position={nodes['photo'].position}
-                rotation={nodes['photo'].rotation}
-                scale={nodes['photo'].scale}
+                geometry={nodes['photo']?.geometry}
+                position={nodes['photo']?.position}
+                rotation={nodes['photo']?.rotation}
+                scale={nodes['photo']?.scale}
                 onClick={(e) => { e.stopPropagation(); handleFocus('career'); }}
             >
                 <meshStandardMaterial
-                    color={category === 'career' ? "#ffffff" : nodes['photo'].material.color}
+                    color={category === 'career' ? "#ffffff" : (nodes['photo']?.material?.color || "#ffffff")}
                     map={category === 'career' ? textures.career : null}
-                    emissiveIntensity={0}
                 />
             </mesh>
 
-            {/* Projects ビル */}
             <mesh
-                geometry={nodes['hobby'].geometry}
-                position={nodes['hobby'].position}
-                rotation={nodes['hobby'].rotation}
-                scale={nodes['hobby'].scale}
+                geometry={nodes['hobby']?.geometry}
+                position={nodes['hobby']?.position}
+                rotation={nodes['hobby']?.rotation}
+                scale={nodes['hobby']?.scale}
                 onClick={(e) => { e.stopPropagation(); handleFocus('projects'); }}
             >
                 <meshStandardMaterial
-                    color={category === 'projects' ? "#ffffff" : nodes['hobby'].material.color}
+                    color={category === 'projects' ? "#ffffff" : (nodes['hobby']?.material?.color || "#ffffff")}
                     map={category === 'projects' ? textures.projects : null}
-                    emissiveIntensity={0}
                 />
             </mesh>
 
             {nodes['car'] && carOffsets.map((offset, index) => (
                 <MovingCar key={index} node={nodes['car']} offset={offset} />
             ))}
-            <mesh geometry={nodes['yuka'].geometry} material={nodes['yuka'].material} position={nodes['yuka'].position} rotation={nodes['yuka'].rotation} scale={nodes['yuka'].scale} onClick={handleReset} />
-            <mesh geometry={nodes['douro'].geometry} material={nodes['douro'].material} position={nodes['douro'].position} rotation={nodes['douro'].rotation} scale={nodes['douro'].scale} onClick={handleReset} />
+
+            <mesh geometry={nodes['yuka']?.geometry} material={nodes['yuka']?.material} position={nodes['yuka']?.position} rotation={nodes['yuka']?.rotation} scale={nodes['yuka']?.scale} onClick={handleReset} />
+            <mesh geometry={nodes['douro']?.geometry} material={nodes['douro']?.material} position={nodes['douro']?.position} rotation={nodes['douro']?.rotation} scale={nodes['douro']?.scale} onClick={handleReset} />
         </group>
     );
 }
 
-useGLTF.preload('/models/hako.glb');
-// テクスチャのプリロードもしておくとスムーズです
-// useTexture.preload('...');
+useGLTF.preload(`${import.meta.env.BASE_URL}models/hako.glb`);
