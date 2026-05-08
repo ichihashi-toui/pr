@@ -1,0 +1,100 @@
+@import 'variables';
+@import 'mixin';
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: $panel-width 1fr $panel-width;
+    width: 100vw;
+    height: 100vh;
+    background-color: $color-bg;
+    position: relative;
+
+
+    .canvas-wrapper {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+    .side-panel {
+        padding: 40px;
+        z-index: 10;
+        position: relative;
+        grid-row: 1;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        &.left {
+            grid-column: 1;
+        }
+
+        &.right {
+            grid-column: 3;
+        }
+
+        .content-box {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 40px 32px;
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+        }
+
+        h1 {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 24px;
+            color: #111;
+        }
+
+        p,
+        .info-text {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            letter-spacing: 0.02em;
+            color: #333;
+            white-space: pre-wrap;
+        }
+    }
+
+    @include sp {
+        display: flex;
+        flex-direction: column;
+
+        .side-panel {
+            padding: 20px;
+            justify-content: flex-start;
+
+            &.left {
+                order: 1;
+            }
+
+            &.right {
+                order: 3;
+            }
+
+            .content-box {
+                padding: 24px;
+            }
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            height: 50vh;
+            order: 2;
+        }
+    }
+}
