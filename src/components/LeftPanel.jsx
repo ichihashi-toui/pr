@@ -3,9 +3,9 @@ import React from 'react';
 export const LeftPanel = ({ category }) => {
     const content = {
         general: { title: 'Toui Ichihashi', text: 'Web Designer' },
-        skills: { title: 'Skills', text: 'Webデザインとフロントエンドの実装スキルです。' },
-        career: { title: 'Career', text: 'これまでの経歴とキャリアパスです。' },
-        projects: { title: 'Projects', text: 'WebサイトやZINEなどの制作物です。' },
+        skills: { title: 'Skills', text: '使用できるツール' },
+        career: { title: 'Career', text: '経歴' },
+        projects: { title: 'Projects', text: '主な制作物' },
         hobbies: { title: 'Hobbies', text: '音楽活動や写真についての記録です。' }
     };
 

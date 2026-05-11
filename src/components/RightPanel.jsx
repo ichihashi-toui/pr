@@ -3,8 +3,8 @@ import React from 'react';
 export const RightPanel = ({ category }) => {
     const details = {
         general: '色付きのキューブをタップしてください。',
-        skills: 'React\nThree.js\nBlender\nAdobe CC',
-        career: 'HAL名古屋 デザイン学科\nWebデザイン業界へキャリアチェンジ\n株式会社IT Advisor インターン経験',
+        skills: 'Illustrator / Photoshop / After Effects / Lightroom / Figma / Blender / HTML / CSS / JavaScript / React / Sass',
+        career: 'CG14B182-02\n進級制作展(HAL EVENT WEEK) 銀賞 受賞',
         projects: '・EQD エフェクターWebサイト\n・名古屋市消防局ポスター\n・PhotoZine制作',
         hobbies: '・Band (Bass / Epiphone Thunderbird)\n・Photography (Nikon D5300)'
     };
